@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="h5 mb-1">Dashboard</div>
+                <div class="text-muted">Use the sidebar to navigate.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="h6 mb-2">Create a Request</div>
+                <div class="text-muted mb-3">Submit a new request using the main form.</div>
+                <a class="btn btn-primary mt-auto align-self-start" asp-controller="Requests" asp-action="Create">Open Request Form</a>
+            </div>
+        </div>
+    </div>
+</div>

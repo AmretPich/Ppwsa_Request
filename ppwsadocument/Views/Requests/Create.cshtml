@@ -1,0 +1,280 @@
+@model ppwsadocument.Models.RequestCreateViewModel
+@{
+    ViewData["Title"] = "សំណើ";
+}
+
+<style>
+    @@font-face {
+        font-family: 'Khmer OS Siemreap';
+        src: local('Khmer OS Siemreap');
+    }
+
+    body, .card-header, .form-floating > label, .form-control, .form-select, .select2-container {
+        font-family: 'Khmer OS Siemreap', sans-serif !important;
+    }
+
+    /* Force form-control and select2 height to be consistent */
+    .form-floating > .form-control,
+    .form-floating > .form-select,
+    .select2-container--bootstrap-5 .select2-selection {
+        height: 58px !important;
+        min-height: 58px !important;
+    }
+
+    .form-floating > label {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Adjust select2 to work with form-floating label position */
+    .select2-container--bootstrap-5 .select2-selection--single {
+        padding-top: 1.625rem !important;
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: #e9ecef;
+        opacity: 1;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10 col-xxl-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
+                <div class="fw-semibold">លិខិតស្នើ</div>
+                <div class="small">លេខស្នើ: @Model.FormNumberDisplay</div>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="Request.Requester" class="form-select" asp-items="Model.Requesters">
+                                    <option value="">ឈ្មោះអ្នកស្នើ</option>
+                                </select>
+                                <label asp-for="Request.Requester">អ្នកស្នើ</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="hidden" asp-for="Request.UserId" id="Request_UserId_Hidden" />
+                                <input class="form-control" id="Request_UserId_Display" placeholder="អត្តលេខ" disabled />
+                                <label for="Request_UserId_Display">អត្តលេខ</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="Request.Department" class="form-select" asp-items="Model.Departments">
+                                    <option value="">ជ្រើសរើសនាយកដ្ឋាន</option>
+                                </select>
+                                <label asp-for="Request.Department">នាយកដ្ឋាន</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="Request.Office" class="form-select" asp-items="Model.Offices">
+                                    <option value="">ជ្រើសរើសការិយាល័យ</option>
+                                </select>
+                                <label asp-for="Request.Office">ការិយាល័យ</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="Request.RequestType" class="form-select" asp-items="Model.RequestTypes">
+                                    <option value="">ជ្រើសរើសប្រភេទសំណើ</option>
+                                </select>
+                                <label asp-for="Request.RequestType">កម្មវត្តុស្មើ</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="Request.FaNumber" class="form-select" asp-items="(new List<SelectListItem>())">
+                                    <option value="">ជ្រើសរើសលេខ FA</option>
+                                </select>
+                                <label asp-for="Request.FaNumber">FA​ No</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 d-none">
+                            <div class="form-floating">
+                                <div class="fw-semibold">@Model.KhmerDate</div>
+                                <div class="fw-semibold">@Model.KhmerDate1</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea asp-for="Request.Remark" class="form-control" placeholder="ផ្សេងៗ" style="height: 80px"></textarea>
+                                <label asp-for="Request.Remark">តម្រូវការផ្សេងៗ</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea asp-for="Request.Description" class="form-control" placeholder="មូលហេតុ" style="height: 80px"></textarea>
+                                <label asp-for="Request.Description">មូលហេតុ</label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex justify-content-start">
+                            <button type="submit" class="btn btn-primary px-4">ស្នើ</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Select2 CSS & JS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Enable validation for hidden Select2 elements
+            if ($.validator) {
+                $.validator.setDefaults({ ignore: [] });
+            }
+
+            // Initialize Select2 on dropdowns
+            function initSelect2() {
+                $('.form-select').not('#Request_FaNumber, #Request_Requester').select2({
+                    theme: 'bootstrap-5',
+                    width: '100%'
+                });
+
+                $('#Request_Requester').select2({
+                    theme: 'bootstrap-5',
+                    width: '100%',
+                    tags: true
+                });
+
+                $('#Request_FaNumber').select2({
+                    theme: 'bootstrap-5',
+                    width: '100%',
+                    tags: true
+                });
+            }
+
+            initSelect2();
+
+            // Re-validate when Select2 changes
+            $('.form-select').on('change', function () {
+                $(this).valid();
+            });
+
+            // Flag to prevent recursive updates
+            var isUpdating = false;
+
+            // When Requester changes, update Department and Office
+            $('#Request_Requester').change(function () {
+                var requester = $(this).val();
+                if (requester && !isUpdating) {
+                    isUpdating = true;
+                    $.getJSON('@Url.Action("GetUserDetails", "Requests")', { requester: requester }, function (data) {
+                        if (data) {
+                            $('#Request_Department').val(data.department).trigger('change');
+                            $('#Request_Office').val(data.office).trigger('change');
+                        } else {
+                            $('#Request_Department').val('').trigger('change');
+                            $('#Request_Office').val('').trigger('change');
+                        }
+                        isUpdating = false;
+                    });
+                }
+            });
+
+            $('#Request_Department').change(function () {
+                if (isUpdating) return;
+                var department = $(this).val();
+                var $officeSelect = $('#Request_Office');
+                
+                // Fetch Offices for this Department
+                $.getJSON('@Url.Action("GetOffices", "Requests")', { department: department }, function (data) {
+                    var currentOffice = $officeSelect.val();
+                    $officeSelect.empty();
+                    $officeSelect.append('<option value="">Select Office</option>');
+                    $.each(data, function (index, item) {
+                        $officeSelect.append($('<option>', {
+                            value: item.value,
+                            text: item.text
+                        }));
+                    });
+                    if (data.some(o => o.value === currentOffice)) {
+                        $officeSelect.val(currentOffice);
+                    }
+                    $officeSelect.trigger('change.select2');
+                });
+            });
+
+            $('#Request_Office').change(function () {
+                // Do nothing when office changes, keep requester list intact
+            });
+
+            function updateFaNumbers() {
+                var requester = $('#Request_Requester').val();
+                var requestType = $('#Request_RequestType').val();
+                var $faNumberSelect = $('#Request_FaNumber');
+
+                if (requestType === "ផ្សេងៗ") {
+                    $faNumberSelect.empty();
+                    $faNumberSelect.append('<option value="">Select FA Number</option>');
+                    $faNumberSelect.val('').trigger('change.select2');
+                    return;
+                }
+
+                if (requester && requestType) {
+                    $.getJSON('@Url.Action("GetFaNumbers", "Requests")', { requester: requester, requestType: requestType }, function (data) {
+                        var currentFaNumber = $faNumberSelect.val();
+                        $faNumberSelect.empty();
+                        $faNumberSelect.append('<option value="">Select FA Number</option>');
+                        $.each(data, function (index, item) {
+                            $faNumberSelect.append($('<option>', {
+                                value: item.value,
+                                text: item.text
+                            }));
+                        });
+                        if (data.some(o => o.value === currentFaNumber)) {
+                            $faNumberSelect.val(currentFaNumber);
+                        }
+                        $faNumberSelect.trigger('change.select2');
+                    });
+                }
+            }
+
+            $('#Request_Requester, #Request_RequestType').change(updateFaNumbers);
+
+            $('#Request_Requester').change(function () {
+                var requester = $(this).val();
+                var $userIdDisplay = $('#Request_UserId_Display');
+                var $userIdHidden = $('#Request_UserId_Hidden');
+
+                if (requester) {
+                    $.getJSON('@Url.Action("GetUserIds", "Requests")', { requester: requester }, function (data) {
+                        if (data && data.length > 0) {
+                            $userIdDisplay.val(data[0].text ?? data[0].value);
+                            $userIdHidden.val(data[0].value);
+                        } else {
+                            $userIdDisplay.val('');
+                            $userIdHidden.val('');
+                        }
+                    });
+                } else {
+                    $userIdDisplay.val('');
+                    $userIdHidden.val('');
+                }
+            });
+        });
+    </script>
+}

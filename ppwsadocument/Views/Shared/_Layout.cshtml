@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ppwsadocument</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ppwsadocument.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <div class="sidebar-header px-3 py-4">
+                <div class="d-flex align-items-center gap-3">
+                    <img class="rounded-circle sidebar-avatar"
+                         src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Crect%20width%3D%2772%27%20height%3D%2772%27%20rx%3D%2736%27%20fill%3D%27%23258cfb%27/%3E%3Ctext%20x%3D%2736%27%20y%3D%2744%27%20text-anchor%3D%27middle%27%20font-size%3D%2728%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20sans-serif%27%3EU%3C/text%3E%3C/svg%3E"
+                         alt="Profile" />
+                    <div class="sidebar-user">
+                        <div class="text-white-50 small">@Environment.UserName</div>
+                        <div class="text-white-50 small">@Environment.MachineName</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="px-2 pb-4">
+                <a class="sidebar-link" asp-controller="Home" asp-action="Index">
+                    <span>Dashboard</span>
+                </a>
+
+
+                <a class="sidebar-link" asp-controller="Requests" asp-action="Create">
+                    <span>Request Form</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="app-content">
+
+            <nav class="navbar navbar-light bg-white border-bottom app-topbar">
+                <div class="container-fluid">
+                    <button class="btn btn-outline-secondary" type="button" id="sidebarToggle">
+                        Sidebar
+                    </button>
+                </div>
+            </nav>
+
+            <main role="main" class="container-fluid py-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        @if (TempData["SuccessMessage"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+        {
+            <div id="appSuccessToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">@successMessage</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
