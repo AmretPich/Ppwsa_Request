@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "NeZZ8vaBPV8=",
+  "dgSpecHash": "Bd8kAH/sKW0=",
   "success": true,
-  "projectFilePath": "D:\\Project\\Asp.Net\\ppwsadocument\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+  "projectFilePath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Pamret\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\Pamret\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
@@ -99,9 +99,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "Package 'Microsoft.ReportingServices.ReportViewerControl.Winforms 150.1652.0' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
-      "projectPath": "D:\\Project\\Asp.Net\\ppwsadocument\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+      "projectPath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\Project\\Asp.Net\\ppwsadocument\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+      "filePath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
       "libraryId": "Microsoft.ReportingServices.ReportViewerControl.Winforms",
       "targetGraphs": [
         "net8.0"
@@ -111,9 +111,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "Package 'Microsoft.ReportViewer.WinForms.v12 12.0.0.1' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
-      "projectPath": "D:\\Project\\Asp.Net\\ppwsadocument\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+      "projectPath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\Project\\Asp.Net\\ppwsadocument\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+      "filePath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
       "libraryId": "Microsoft.ReportViewer.WinForms.v12",
       "targetGraphs": [
         "net8.0"

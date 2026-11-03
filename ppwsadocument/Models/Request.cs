@@ -24,6 +24,7 @@ public class Request
     [StringLength(100)]
     public string RequestType { get; set; } = "";
 
+    [Required(ErrorMessage = "សូមជ្រើសរើសលេខ FA")]
     [StringLength(50)]
     public string? FaNumber { get; set; } = "";
 
@@ -32,6 +33,9 @@ public class Request
 
     [StringLength(2000)]
     public string? Remark { get; set; }
+
+    [StringLength(200)]
+    public string? Product_Name { get; set; }
 
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
 }

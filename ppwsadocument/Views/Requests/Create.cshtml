@@ -34,6 +34,12 @@
         background-color: #e9ecef;
         opacity: 1;
     }
+
+    /* Highlight select2 when validation fails */
+    .form-select.input-validation-error + .select2-container--bootstrap-5 .select2-selection,
+    .form-select.is-invalid + .select2-container--bootstrap-5 .select2-selection {
+        border-color: #dc3545 !important;
+    }
 </style>
 
 <div class="row justify-content-center">
@@ -44,7 +50,7 @@
                 <div class="small">លេខស្នើ: @Model.FormNumberDisplay</div>
             </div>
             <div class="card-body">
-                <form asp-action="Create" method="post">
+                <form asp-action="Create" method="post" novalidate>
                     @Html.AntiForgeryToken()
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
@@ -96,11 +102,12 @@
 
                         <div class="col-md-6">
                             <div class="form-floating">
-                                <select asp-for="Request.FaNumber" class="form-select" asp-items="(new List<SelectListItem>())">
+                                <select asp-for="Request.FaNumber" class="form-select" asp-items="(new List<SelectListItem>())" required>
                                     <option value="">ជ្រើសរើសលេខ FA</option>
                                 </select>
                                 <label asp-for="Request.FaNumber">FA​ No</label>
                             </div>
+                            <span asp-validation-for="Request.FaNumber" class="text-danger small d-block mt-1"></span>
                         </div>
                         
                         <div class="col-md-6 d-none">
@@ -112,13 +119,23 @@
 
                         <div class="col-12">
                             <div class="form-floating">
-                                <textarea asp-for="Request.Remark" class="form-control" placeholder="ផ្សេងៗ" style="height: 80px"></textarea>
+                                <select asp-for="Request.Product_Name" class="form-select" asp-items="Model.Product_Name" required>
+                                    <option value="">ជ្រើសរើសកម្មវត្ថុ</option>
+                                </select>
+                                <label asp-for="Request.Product_Name">កម្មវត្ថុ</label>
+                            </div>
+                            <span asp-validation-for="Request.Product_Name" class="text-danger small d-block mt-1"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea asp-for="Request.Remark" class="form-control" placeholder="ផ្សេងៗ" style="height: 150px !important;"></textarea>
                                 <label asp-for="Request.Remark">តម្រូវការផ្សេងៗ</label>
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-floating">
-                                <textarea asp-for="Request.Description" class="form-control" placeholder="មូលហេតុ" style="height: 80px"></textarea>
+                                <textarea asp-for="Request.Description" class="form-control" placeholder="មូលហេតុ" style="height: 150px !important;"></textarea>
                                 <label asp-for="Request.Description">មូលហេតុ</label>
                             </div>
                         </div>
@@ -144,23 +161,25 @@
         $(document).ready(function () {
             // Enable validation for hidden Select2 elements
             if ($.validator) {
-                $.validator.setDefaults({ ignore: [] });
+                $.validator.setDefaults({
+                    ignore: [],
+                    highlight: function (element) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass('is-invalid');
+                    }
+                });
             }
 
             // Initialize Select2 on dropdowns
             function initSelect2() {
-                $('.form-select').not('#Request_FaNumber, #Request_Requester').select2({
+                $('.form-select').not('#Request_Requester, #Request_Product_Name').select2({
                     theme: 'bootstrap-5',
                     width: '100%'
                 });
 
-                $('#Request_Requester').select2({
-                    theme: 'bootstrap-5',
-                    width: '100%',
-                    tags: true
-                });
-
-                $('#Request_FaNumber').select2({
+                $('#Request_Requester, #Request_Product_Name').select2({
                     theme: 'bootstrap-5',
                     width: '100%',
                     tags: true
@@ -177,21 +196,31 @@
             // Flag to prevent recursive updates
             var isUpdating = false;
 
-            // When Requester changes, update Department and Office
+            // When Requester changes, update Department, Office, and User ID
             $('#Request_Requester').change(function () {
                 var requester = $(this).val();
+                var $userIdDisplay = $('#Request_UserId_Display');
+                var $userIdHidden = $('#Request_UserId_Hidden');
+
                 if (requester && !isUpdating) {
                     isUpdating = true;
                     $.getJSON('@Url.Action("GetUserDetails", "Requests")', { requester: requester }, function (data) {
                         if (data) {
                             $('#Request_Department').val(data.department).trigger('change');
                             $('#Request_Office').val(data.office).trigger('change');
+                            $userIdDisplay.val(data.userDisplay || data.userId || '');
+                            $userIdHidden.val(data.userId || '');
                         } else {
                             $('#Request_Department').val('').trigger('change');
                             $('#Request_Office').val('').trigger('change');
+                            $userIdDisplay.val('');
+                            $userIdHidden.val('');
                         }
                         isUpdating = false;
                     });
+                } else if (!requester) {
+                    $userIdDisplay.val('');
+                    $userIdHidden.val('');
                 }
             });
 
@@ -229,16 +258,23 @@
 
                 if (requestType === "ផ្សេងៗ") {
                     $faNumberSelect.empty();
-                    $faNumberSelect.append('<option value="">Select FA Number</option>');
+                    $faNumberSelect.append('<option value="">ជ្រើសរើសលេខ FA (មិនតម្រូវ)</option>');
+                    $faNumberSelect.removeAttr('required');
+                    $faNumberSelect.prop('disabled', true);
                     $faNumberSelect.val('').trigger('change.select2');
+                    $faNumberSelect.removeClass('is-invalid input-validation-error');
+                    $faNumberSelect.closest('.col-md-6').find('.field-validation-error, [data-valmsg-for="Request.FaNumber"]').text('');
                     return;
                 }
+
+                $faNumberSelect.prop('disabled', false);
+                $faNumberSelect.attr('required', 'required');
 
                 if (requester && requestType) {
                     $.getJSON('@Url.Action("GetFaNumbers", "Requests")', { requester: requester, requestType: requestType }, function (data) {
                         var currentFaNumber = $faNumberSelect.val();
                         $faNumberSelect.empty();
-                        $faNumberSelect.append('<option value="">Select FA Number</option>');
+                        $faNumberSelect.append('<option value="">ជ្រើសរើសលេខ FA</option>');
                         $.each(data, function (index, item) {
                             $faNumberSelect.append($('<option>', {
                                 value: item.value,
@@ -250,31 +286,34 @@
                         }
                         $faNumberSelect.trigger('change.select2');
                     });
+                } else {
+                    $faNumberSelect.empty();
+                    $faNumberSelect.append('<option value="">ជ្រើសរើសលេខ FA</option>');
+                    $faNumberSelect.trigger('change.select2');
                 }
             }
 
             $('#Request_Requester, #Request_RequestType').change(updateFaNumbers);
 
-            $('#Request_Requester').change(function () {
-                var requester = $(this).val();
-                var $userIdDisplay = $('#Request_UserId_Display');
-                var $userIdHidden = $('#Request_UserId_Hidden');
+            // Initialize FA numbers if already selected on page load
+            if ($('#Request_RequestType').val() === "ផ្សេងៗ") {
+                $('#Request_FaNumber').prop('disabled', true);
+            } else if ($('#Request_Requester').val() && $('#Request_RequestType').val()) {
+                updateFaNumbers();
+            }
 
-                if (requester) {
-                    $.getJSON('@Url.Action("GetUserIds", "Requests")', { requester: requester }, function (data) {
-                        if (data && data.length > 0) {
-                            $userIdDisplay.val(data[0].text ?? data[0].value);
-                            $userIdHidden.val(data[0].value);
-                        } else {
-                            $userIdDisplay.val('');
-                            $userIdHidden.val('');
+            // Initialize User ID if requester is already selected on page load
+            if ($('#Request_Requester').val()) {
+                var initialRequester = $('#Request_Requester').val();
+                $.getJSON('@Url.Action("GetUserDetails", "Requests")', { requester: initialRequester }, function (data) {
+                    if (data && data.userDisplay) {
+                        $('#Request_UserId_Display').val(data.userDisplay);
+                        if (!$('#Request_UserId_Hidden').val()) {
+                            $('#Request_UserId_Hidden').val(data.userId || '');
                         }
-                    });
-                } else {
-                    $userIdDisplay.val('');
-                    $userIdHidden.val('');
-                }
-            });
+                    }
+                });
+            }
         });
     </script>
 }

@@ -15,5 +15,6 @@ public class RequestCreateViewModel
     public List<SelectListItem> Requesters { get; set; } = new();
     public List<SelectListItem> UserIds { get; set; } = new();
     public List<SelectListItem> RequestTypes { get; set; } = new();
+    public List<SelectListItem> Product_Name { get; set; } = new();
 }
 

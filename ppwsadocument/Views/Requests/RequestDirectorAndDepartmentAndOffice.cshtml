@@ -8,101 +8,294 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Print Request - @Model.FormNumber</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>លិខិតស្នើចូលមកមណ្ឌលព័ត៌មានវិទ្យា - @Model.FormNumber</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts for Khmer & Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Moul&family=Siemreap&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- JsBarcode -->
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
     <style>
-        @@font-face {
-            font-family: 'Khmer OS Siemreap';
-            src: local('Khmer OS Siemreap');
+        :root {
+            --khmer-moul: 'Moul', 'Khmer OS Muol Light', 'Khmer OS Muol', serif;
+            --khmer-body: 'Siemreap', 'Battambang', 'Kantumruy Pro', 'Khmer OS', sans-serif;
+            --font-latin: 'Times New Roman', Times, serif;
         }
-        @@font-face {
-            font-family: 'Khmer OS Muol Light';
-            src: local('Khmer OS Muol Light');
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         body {
-            font-family: 'Khmer OS Siemreap', sans-serif;
-            font-size: 14px;
-            color: #000;
-            background-color: #fff;
+            background-color: #f1f3f5;
+            font-family: var(--khmer-body);
+            color: #000000;
+            margin: 0;
+            padding: 24px 0 40px 0;
+            font-size: 13.5px;
+            line-height: 1.5;
         }
 
-        div {
-            font-family: 'Khmer OS Siemreap', sans-serif !important;
+        /* Screen UI Controls (Hidden on Print) */
+        .screen-toolbar {
+            width: 210mm;
+            margin: 0 auto 16px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
         }
 
-        .print-page {
+        /* A4 Document Container */
+        .a4-page {
             width: 210mm;
             min-height: 297mm;
-            padding: 12mm;
-            margin: auto;
-            background: white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 14mm 18mm 16mm 18mm;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
-        @@media print {
-            body { background: none; }
-            .print-page {
-                box-shadow: none;
-                margin: 0;
-                width: 100%;
-                padding: 10mm;
-            }
-            .no-print { display: none !important; }
+        /* Typography Utilities */
+        .font-moul {
+            font-family: var(--khmer-moul);
+            font-weight: normal;
+            letter-spacing: 0.3px;
         }
 
-        .dotted-line {
-            border-bottom: 1px dotted #000;
-            flex-grow: 1;
-            margin-bottom: 4px;
-            padding-left: 10px;
+        .font-latin {
+            font-family: var(--font-latin);
         }
 
-        .box {
-            width: 16px;
-            height: 16px;
-            border: 1px solid #000;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .font-bold {
+            font-weight: 700;
+        }
+
+        /* Header Specifics */
+        .royal-header {
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        .royal-header .title-1 {
+            font-size: 15.5px;
+        }
+
+        .royal-header .title-2 {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .ppwsa-logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .header-dotted-divider {
+            border-bottom: 1px dotted #333;
+            width: 105px;
+            margin: 3px 0 5px 0;
+        }
+
+        .date-text {
+            font-size: 12.5px;
+            line-height: 1.6;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .barcode-img {
+            width: 140px;
+            height: auto;
+            image-rendering: -webkit-optimize-contrast;
+            display: block;
+            margin-left: auto;
+        }
+
+        /* Title Block */
+        .doc-title-block {
+            text-align: center;
+            line-height: 1.4;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .doc-title-block .title-main {
+            font-size: 15.5px;
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+
+        .doc-title-block .title-sub {
+            font-family: 'Khmer OS Siemreap', 'Siemreap', 'Battambang', var(--khmer-body);
+            font-size: 13px;
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+
+        .doc-title-block .title-dept {
+            font-family: var(--khmer-moul);
+            font-size: 14px;
+            line-height: 1.35;
+        }
+
+        /* Dotted line rows with overflow hidden */
+        .dots-clipped {
+            overflow: hidden;
+            white-space: nowrap;
+            letter-spacing: 1.5px;
             font-size: 12px;
-            margin-right: 8px;
+            color: #333;
+            line-height: 1.85;
+            display: block;
+            user-select: none;
         }
 
-        .expert-divider {
+        .dots-span {
+            letter-spacing: 1.5px;
+            font-size: 12px;
+            color: #333;
+            user-select: none;
+        }
+
+        /* Dot leader for filling remaining space evenly to the margin */
+        .dot-leader {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 1.2em;
+            position: relative;
+            overflow: hidden;
+            align-self: flex-end;
+            margin-bottom: 2px;
+        }
+
+        .dot-leader::after {
+            content: "....................................................................................................................................................................................";
+            letter-spacing: 1.5px;
+            color: #333;
+            font-size: 12px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            white-space: nowrap;
+        }
+
+        /* Indented content */
+        .field-indent {
+            padding-left: 28px;
+        }
+
+        /* Middle Signatures */
+        .sig-block {
+            text-align: center;
+        }
+
+        .sig-spacer {
+            height: 65px;
+        }
+
+        /* Divider with title (មតិជំនាញ) */
+        .divider-with-title {
             position: relative;
             text-align: center;
-            margin: 100px 0;
+            margin: 14px 0 10px 0;
         }
 
-        .expert-divider::before {
+        .divider-with-title::before {
             content: "";
             position: absolute;
             top: 50%;
             left: 0;
             right: 0;
-            border-top: 1px dashed #000;
+            border-top: 1px solid #777;
             z-index: 1;
         }
 
-        .expert-text {
+        .divider-with-title span {
             position: relative;
             z-index: 2;
-            background: white;
-            padding: 0 15px;
+            background: #ffffff;
+            padding: 0 18px;
+            font-size: 13.5px;
         }
 
-        .dotted-placeholder {
-            border-bottom: 1px dotted #000;
+        /* Pencil Icon matching 1.pdf */
+        .pencil-icon-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Bottom footer table */
+        .footer-section {
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        .checkbox-square {
             display: inline-block;
-            min-width: 140px;
-            height: 20px;
+            width: 13px;
+            height: 13px;
+            border: 1.2px solid #222;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        /* Print Styles */
+        @@media print {
+            body {
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .screen-toolbar, .no-print {
+                display: none !important;
+            }
+
+            .a4-page {
+                margin: 0 !important;
+                padding: 14mm 18mm 14mm 18mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                min-height: auto !important;
+                height: auto !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            @@page {
+                size: A4 portrait;
+                margin: 0;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="no-print p-3 text-center bg-light border-bottom sticky-top d-flex justify-content-center align-items-center gap-2">
         <button onclick="window.print()" class="btn btn-primary px-4 shadow-sm">
@@ -119,148 +312,298 @@
         </div>
 
     </div>
+    <!-- A4 Page Content -->
+    <div class="a4-page" id="document-page">
 
-    <div class="print-page container-fluid">
-        <!-- Header Section -->
-        <div class="row g-0">
-            <div class="col-12 text-center">
-                <div class="mb-1" style="font-size: 13pt; font-family: 'Khmer OS Muol Light', serif !important;">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                <div class="" style="font-size: 12pt; font-family: 'Khmer OS Muol Light', serif !important;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-            </div>
-        </div>
-        <div class="row align-items-end mb-3 g-0">
-            <div class="col-6">
-                <img src="~/image/ppwsa_logo.png" alt="Logo" class="img-fluid" style="max-width: 85px;margin-left: 15px;" />
-                <div class="mt-2">
-                    <div class="mb-1" style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">@Model.Department</div>
-                    <div style="font-size: 10pt;">@Model.Office</div>
+        <!-- TOP HEADER SECTION -->
+        <div class="header-section position-relative">
+
+            <!-- Top Row 1: Logo on Left & Centered Royal Motto -->
+            <div class="d-flex justify-content-between align-items-start">
+                <!-- Logo -->
+                <div style="min-width: 220px; max-width: 320px;" class="mt-2 d-flex justify-content-center">
+                    <img src="~/image/ppwsa_logo.png" alt="PPWSA Logo" class="ppwsa-logo-img">
                 </div>
-            </div>
-            <div class="col-6 text-end">
-                <div class="d-inline-block text-end" style="font-size: 10pt;">
-                    <svg id="barcode" style="max-width: 130px; height: 27px;"></svg>
-                    <!-- <div class="small mt-1">@now.ToString("dd/MM/yyyy HH:mm")</div> -->
-                    <div class="KhmerDate mb-1" style="font-size: 10pt;">@ViewBag.KhmerDate</div>
-                    <div class="KhmerDate1" style="font-size: 10pt;">@ViewBag.KhmerDate1</div>
+
+                <!-- Kingdom of Cambodia (Centered) -->
+                <div class="royal-header font-moul position-absolute" style="left: 50%; transform: translateX(-50%); top: 0;">
+                    <div class="title-1">ព្រះរាជាណាចក្រកម្ពុជា</div>
+                    <div class="title-2 mt-1">ជាតិ &nbsp;សាសនា &nbsp;ព្រះមហាក្សត្រ</div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Title Section -->
-        <div class="text-center mb-3">
-            <div class="mb-2" style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">លិខិតស្នើ</div>
-            <div class="mb-1" style="font-size: 10pt;">ចូលមក</div>
-            <div class="" style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">មណ្ឌលព័ត៌មានវិទ្យា</div>
-        </div>
-
-        <!-- Form Body Section -->
-        <div class="mb-3">
-            <div class="d-flex align-items-end mb-3">
-                <div class="text-nowrap" style="font-size: 10pt;">ឈ្មោះអ្នកស្នើ&nbsp;&nbsp;</div>
-                <div style="font-size: 10pt;">@Model.Requester</div>
+                <!-- Empty right balance for Row 1 -->
+                <div style="min-width: 220px; max-width: 320px;"></div>
             </div>
 
-            <!-- កម្មវត្ថុស្នើ -->
-            <div class="d-flex align-items-start mb-3">
-                <div class="text-nowrap me-3" style="font-size: 10pt;">កម្មវត្ថុស្នើ&nbsp;:&nbsp;</div>
-
-                <div class="d-flex flex-column w-100">
-
-                    <!-- ត្រួតពិនិត្យម៉ាសុីន + Computer/Printer/Photo Copier -->
-                    <div class="d-flex align-items-start mb-2">
-
-                        <!-- Left: checkbox + label -->
-                        <div class="d-flex align-items-center me-4" style="min-width: 140px;">
-                            <span class="box me-1" style="font-size: 8pt;">@(new[] { "Computer", "Printer", "Photo Copier" }.Contains(Model.RequestType) ? "✓" : "")</span>
-                            <span class="text-nowrap" style="font-size: 10pt;">ត្រួតពិនិត្យម៉ាសុីន</span>
-                        </div>
-
-                        <!-- Right: sub-items -->
-                        <div class="d-flex flex-column gap-1" style="font-size: 10pt;">
-                            @foreach (var type in new[] { "Computer", "Printer", "Photo Copier" })
+            <!-- Top Row 2: Department/Office on Left, Date on Right -->
+            <div class="d-flex justify-content-between align-items-start" style="margin-top: 2px;">
+                <!-- Left: Department / Office -->
+                <div style="min-width: 220px; max-width: 320px;" class="text-center">
+                    <div style="font-size: 13px; line-height: 1.5;">
+                        <div>
+                            @if (!string.IsNullOrEmpty(Model.Department))
                             {
-                                <div class="d-flex align-items-center">
-                                    <span class="box me-1">@(Model.RequestType == type ? "✓" : "")</span>
-                                    <span style="flex: 0 0 90px; font-size: 10pt;">@type</span>
-                                    <span style="flex: 0 0 200px; font-size: 10pt;">@(Model.RequestType == type ? (ViewBag.DeviceModel ?? "") : "")</span>
-                                    <div class="d-flex align-items-center" style="flex: 0 0 180px;">
-                                        <span class="text-nowrap" style="font-size: 10pt;">FA N<sup>o</sup></span>
-                                        <span class="ms-2" style="flex: 1 1 auto; min-width: 110px; font-size: 10pt;">@(Model.RequestType == type ? Model.FaNumber : "")</span>
-                                    </div>
-                                </div>
+                                <span class="font-moul" style="font-size: 12.5px;">@Model.Department</span>
+                            }
+                            else
+                            {
+                                <span class="dots-span">.......................</span>
                             }
                         </div>
+                        <div>
+                            @if (!string.IsNullOrEmpty(Model.Office))
+                            {
+                                <span>@Model.Office</span>
+                            }
+                            else
+                            {
+                                <span class="dots-span">..........................</span>
+                            }
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Right: Date & Lunar Calendar -->
+                <div class="date-text" style="padding-top: 14px;">
+                    <div>
+                        @if (!string.IsNullOrEmpty(ViewBag.KhmerDate as string))
+                        {
+                            @ViewBag.KhmerDate
+                        }
+                        else
+                        {
+                            <text>ថ្ងៃ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            ខែ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            ឆ្នាំ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            ស័ក ព.ស២៥៧០</text>
+                        }
+                    </div>
+                    <div>
+                        @if (!string.IsNullOrEmpty(ViewBag.KhmerDate1 as string))
+                        {
+                            @ViewBag.KhmerDate1
+                        }
+                        else
+                        {
+                            <text>រាជធានីភ្នំពេញ, ថ្ងៃទី &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            ខែ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            ឆ្នាំ ២០២៦</text>
+                        }
                     </div>
                 </div>
             </div>
 
-            <div class="ms-5 ps-4 mb-4" style="font-size: 10pt;">
-                <div class="d-flex align-items-center mb-1">
-                    <span class="box" style="font-size: 10pt;">@(Model.RequestType == "ផ្សេងៗ" ? "✓" : "")</span>
-                    <div class="fw-bold" style="font-size: 10pt;">ផ្សេងៗ</div>
+            <!-- Title & Barcode Row -->
+            <div class="d-flex justify-content-between align-items-start position-relative mt-2 mb-3"
+                 style="min-height: 80px;">
+                <!-- Left spacer -->
+                <div style="width: 150px;"></div>
+
+                <!-- Centered Title -->
+                <div class="doc-title-block font-moul position-absolute"
+                     style="left: 50%; transform: translateX(-50%); width: 300px;">
+                    <div class="title-main">លិខិតស្នើ</div>
+                    <div class="title-sub">ចូលមក</div>
+                    <div class="title-dept">មណ្ឌលព័ត៌មានវិទ្យា</div>
                 </div>
-                <div class="w-100" style="min-height: 40px; font-size: 10pt;">@Model.Remark</div>
+
+                <!-- Right: Barcode -->
+                <div style="width: 150px; text-align: right; margin-top: -8px;">
+                    <svg id="barcode" class="barcode-img"></svg>
+                </div>
             </div>
 
-            <div class="ms-5 ps-4 mb-5" style="font-size: 10pt;">
-                <div class="fw-bold mb-1" style="font-size: 10pt;">មូលហេតុ</div>
-                <div class="w-100" style="min-height: 80px; font-size: 10pt;">@Model.Description</div>
+        </div>
+
+        <!-- MAIN FORM BODY FIELDS -->
+        <div class="content-section" style="font-size: 13.5px; line-height: 1.75;">
+
+            <!-- Requester Name Line -->
+            <div class="d-flex align-items-baseline mb-2">
+                <div style="min-width: 240px; margin-right: 20px;" class="d-flex align-items-baseline">
+                    <span class="font-bold text-nowrap">ឈ្មោះអ្នកស្នើ &nbsp;&nbsp;&nbsp;&nbsp; ៖</span>
+                    <span class="ms-2">@Model.Requester</span>
+                </div>
+                <div style="margin-right: 24px;" class="d-flex align-items-baseline">
+                    <span class="font-bold text-nowrap">ជាអក្សរឡាតាំង</span>
+                    @if (!string.IsNullOrEmpty(ViewBag.UNameEn as string))
+                    {
+                        <span class="font-bold text-nowrap"> ៖</span>
+                        <span class="ms-1 font-latin">@ViewBag.UNameEn</span>
+                    }
+                </div>
+
+            </div>
+
+            <!-- Subject / Purpose -->
+            <div class="d-flex align-items-baseline mb-3">
+                <div class="d-flex align-items-baseline">
+                    <span class="font-bold text-nowrap">កម្មវត្ថុ</span>
+                    <span class="font-bold text-nowrap" style="margin-left: 58px;">៖</span>
+                    <span class="ms-2">@Model.Product_Name</span>
+                </div>
+            </div>
+
+            <!-- Equipment / Brand / Inventory ID -->
+            <div class="field-indent d-flex align-items-baseline mb-3">
+                <span class="font-bold text-nowrap me-1">បរិក្ខារព័ត៌មានវិទ្យា ៖</span>
+                @if (!string.IsNullOrEmpty(Model.RequestType))
+                {
+                    <span class="text-nowrap px-1">@Model.RequestType</span>
+                }
+                <span class="text-nowrap ms-2 me-1">ម៉ាក ៖</span>
+                @if (!string.IsNullOrEmpty(ViewBag.DeviceModel as string))
+                {
+                    var modelStr = (string)ViewBag.DeviceModel;
+                    if (modelStr.Length >= 30)
+                    {
+                        var mid = modelStr.Length / 2;
+                        var spaceBefore = modelStr.LastIndexOf(' ', mid);
+                        var spaceAfter = modelStr.IndexOf(' ', mid);
+                        var splitIdx = (spaceBefore != -1 && spaceAfter != -1)
+                            ? ((mid - spaceBefore <= spaceAfter - mid) ? spaceBefore : spaceAfter)
+                            : (spaceBefore != -1 ? spaceBefore : (spaceAfter != -1 ? spaceAfter : 30));
+
+                        var line1 = modelStr.Substring(0, splitIdx).Trim();
+                        var line2 = modelStr.Substring(splitIdx).Trim();
+
+                        <span class="d-inline-flex flex-column px-1" style="line-height: 1.15; font-size: 12px; vertical-align: middle;">
+                            <span class="text-nowrap">@line1</span>
+                            <span class="text-nowrap">@line2</span>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-nowrap px-1">@modelStr</span>
+                    }
+                }
+                <!-- ដាក់ ms-auto ដើម្បីរុញផ្នែកនេះទៅខាងស្ដាំបំផុត -->
+                <div class="ms-auto d-flex align-items-baseline">
+                    <span class="text-nowrap me-1">លេខសម្គាល់សារពើភ័ណ្ឌ ៖</span>
+                    @if (!string.IsNullOrEmpty(Model.FaNumber))
+                    {
+                        <span class="text-nowrap px-1">@Model.FaNumber</span>
+                    }
+                    else
+                    {
+                        <span class="text-nowrap px-1" style="min-width: 80px; display: inline-block;">&nbsp;</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Description (បរិយាយ) -->
+            <div class="field-indent mb-2">
+                <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.7; height: calc(1.7em * 5); overflow: hidden;"><span class="font-bold me-1">បរិយាយ៖</span>@Model.Remark</div>
+            </div>
+
+            <!-- Reason (មូលហេតុ) -->
+            <div class="field-indent mb-3">
+                <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.7; height: calc(1.7em * 5); overflow: hidden;"><span class="font-bold me-1">មូលហេតុ៖</span>@Model.Description</div>
+            </div>
+
+        </div>
+
+        <!-- MIDDLE SIGNATURES SECTION -->
+        <div class="row text-center mt-3 mb-1" style="font-size: 13.5px;">
+            <div class="col-4 sig-block">
+                <div>បានឃើញ និងឯកភាព</div>
+                @if (!string.IsNullOrEmpty(Model.Department))
+                {
+                    <div class="font-moul" style="font-size: 13px; margin-top: 2px;">ប្រធាន@(Model.Department)</div>
+                }
+                else
+                {
+                    <div class="dots-span" style="display: block; margin-top: 2px;">.........................</div>
+                }
+                <div class="sig-spacer"></div>
+            </div>
+            <div class="col-4 sig-block">
+                <div>បានពិនិត្យត្រឹមត្រូវ</div>
+                <div class="font-moul" style="font-size: 13px; margin-top: 2px;">ប្រធានផ្នែក</div>
+                <div class="sig-spacer"></div>
+            </div>
+            <div class="col-4 sig-block">
+                <div>ហត្ថលេខាអ្នកស្នើ</div>
+                <div class="sig-spacer"></div>
             </div>
         </div>
 
-        <!-- Signature Section -->
-        <div class="row text-center mb-5 mt-3" style="font-size: 10pt;">
-            <div class="col-3">
-                <div class="mb-1" style="font-size: 10pt;">បានឃើញ និង ឯកភាព</div>
-                <!--<div style="height: 5px;"></div>-->
-                <div style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">អគ្គនាយករង</div>
-            </div>
-            <div class="col-3" style="font-size: 10pt;">
-                <div class="mb-1" style="font-size: 10pt;">បានឃើញ និង ពិនិត្យត្រឹមត្រូវ</div>
-                <!--<div style="height: 5px;"></div>-->
-                <div style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">ប្រធាននាយកដ្ឋាន</div>
-            </div>
-            <div class="col-3" style="font-size: 10pt;">
-                <div class="mb-1" style="font-size: 10pt;">បានពិនិត្យត្រឹមត្រូវ</div>
-                <!--<div style="height: 5px;"></div>-->
-                <div style="font-size: 10pt; font-family: 'Khmer OS Muol Light', serif !important;">ប្រធានការិយាល័យ</div>
-            </div>
-            <div class="col-3" style="font-size: 10pt;">
-                <div style="font-size: 10pt;">ហត្ថលេខាអ្នកស្នើ</div>
-            </div>
+        <!-- DIVIDER SECTION (មតិជំនាញ) -->
+        <div class="divider-with-title">
+            <span class="font-moul">មតិជំនាញ</span>
         </div>
 
-        <!-- Expert Opinion Divider -->
-        <div class="expert-divider">
-            <span class="expert-text" style="font-size: 9pt;">មតិជំនាញ</span>
+        <!-- TECHNICAL OPINION DOTTED LINES -->
+        <div class="technical-notes mb-2">
+            <div class="dots-clipped d-flex align-items-center">
+                <span class="pencil-icon-box">
+                    <!-- Hand Holding Pencil SVG Icon matching 1.pdf -->
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                    </svg>
+                </span>
+                <span class="dots-span">........................................................................................................................................................................................................................................</span>
+            </div>
+            <div class="dots-clipped">
+                ........................................................................................................................................................................................................................................
+            </div>
+            <div class="dots-clipped">
+                ........................................................................................................................................................................................................................................
+            </div>
+            <div class="dots-clipped">
+                ........................................................................................................................................................................................................................................
+            </div>
+
         </div>
 
-        <!-- Final Footer -->
-        <div class="row align-items-end mt-4">
-            <div class="col-7">
-                <div class="mb-3" style="font-size: 10pt;">
-                    Administrator Zone [ &nbsp;&nbsp;&nbsp;&nbsp; ] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ថ្ងៃទី . . . . . / . . . . . / ២០២
-                </div>
-                <div class="d-flex align-items-center" style="font-size: 10pt;">
-                    <span class="box"></span> បានដោះស្រាយជូនតាមសំណើ &nbsp;&nbsp; ថ្ងៃទី . . . . . / . . . . . / ២០២
-                </div>
-            </div>
-            <div class="col-5">
-                <div class="row mb-3">
-                    <div class="col text-center">Name</div>
-                    <div class="col text-center">Sign</div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="dotted-placeholder w-100 mb-2"></div>
-                    </div>
-                    <div class="col">
-                        <div class="dotted-placeholder w-100"></div>
-                    </div>
-                </div>
-            </div>
+        <!-- BOTTOM FOOTER SECTION -->
+        <div class="footer-section">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                <thead>
+                    <tr>
+                        <td style="width: 220px;"></td>
+                        <td style="width: 180px; text-align: center;"></td>
+                        <td style="width: 140px; text-align: center;" class="font-latin">Name</td>
+                        <td style="width: 140px; text-align: center;" class="font-latin">Sign</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1: Administrator Zone -->
+                    <tr style="height: 29px;">
+                        <td>
+                            <span class="font-latin">Administrator Zone [ &nbsp; ]</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span>ថ្ងៃទី &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / ២០២</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="dots-span">...................................</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="dots-span">...................................</span>
+                        </td>
+                    </tr>
+                    <!-- Row 2: Settled According to Request -->
+                    <tr style="height: 29px;">
+                        <td>
+                            <span class="checkbox-square"></span>
+                            <span>បានដោះស្រាយជូនតាមសំណើ</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span>ថ្ងៃទី &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / ២០២</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="dots-span">...................................</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="dots-span">...................................</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
+
     </div>
 
     <script>
@@ -276,9 +619,9 @@
                 format: "CODE128",
                 lineColor: "#000",
                 width: 1.1,
-                height: 27,
+                height: 28,
                 displayValue: true,
-                fontSize: 12,
+                fontSize: 11,
                 text: "@Model.FormNumber"
             });
         }

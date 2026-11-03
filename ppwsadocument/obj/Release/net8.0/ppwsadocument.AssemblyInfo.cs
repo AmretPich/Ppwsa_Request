@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ppwsadocument")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e1f786b3b4a56129ac19d1801da4caed3f8d5d22")]
 [assembly: System.Reflection.AssemblyProductAttribute("ppwsadocument")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ppwsadocument")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

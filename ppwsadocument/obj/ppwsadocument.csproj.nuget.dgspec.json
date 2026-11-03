@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Project\\Asp.Net\\Backup\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj": {}
+    "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj": {}
   },
   "projects": {
-    "D:\\Project\\Asp.Net\\Backup\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj": {
+    "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\Asp.Net\\Backup\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+        "projectUniqueName": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
         "projectName": "ppwsadocument",
-        "projectPath": "D:\\Project\\Asp.Net\\Backup\\ppwsadocument\\ppwsadocument\\ppwsadocument.csproj",
+        "projectPath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\ppwsadocument.csproj",
         "packagesPath": "C:\\Users\\Pamret\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\Asp.Net\\Backup\\ppwsadocument\\ppwsadocument\\obj\\",
+        "outputPath": "D:\\Project\\Asp.Net\\Clone\\Ppwsa_Request\\ppwsadocument\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
